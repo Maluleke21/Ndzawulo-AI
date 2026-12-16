@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Ndzawulo AI • Personal organiser</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f6f6f0;
+      color: #153731;
+      font: 15px/1.5 system-ui;
+    }
+    main,
+    header {
+      max-width: 1130px;
+      margin: auto;
+      padding: 22px;
+    }
+    header,
+    .line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    header {
+      border-bottom: 1px solid #ccd6cd;
+    }
+    strong {
+      font-size: 21px;
+      letter-spacing: -1px;
+    }
+    i {
+      background: #16483d;
+      color: #dfff89;
+      border-radius: 10px;
+      padding: 5px 11px;
+      margin-right: 9px;
+    }
+    small,
+    label {
+      color: #526960;
+      font-size: 13px;
+    }
+    h1 {
+      font: normal clamp(36px, 5vw, 58px) Georgia;
+      letter-spacing: -2px;
+      margin: 8px 0;
+    }
+    h2 {
+      font-size: 19px;
+      margin: 0 0 13px;
+    }
+    p {
+      margin: 6px 0 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 40% 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    section,
+    details {
+      background: white;
+      border: 1px solid #dce2db;
+      border-radius: 18px;
+      padding: 21px;
+      margin-bottom: 16px;
+    }
+    button,
+    select,
+    input,
+    textarea {
+      font: inherit;
+      color: inherit;
+      background: white;
+      border: 1px solid #d6dfd8;
+      border-radius: 9px;
+      padding: 9px;
+      max-width: 100%;
+      min-width: 0;
+    }
+    button,
+    select,
+    summary {
+      cursor: pointer;
+    }
+    button:hover,
+    button.active {
+      background: #dcf6b1;
+      color: #143b32;
+    }
+    textarea {
+      width: 100%;
+      resize: vertical;
+      margin: 12px 0;
+      min-height: 180px;
+    }
+    .go {
+      background: #16483d;
+      color: white;
+      width: 100%;
+      margin-top: 12px;
+      padding: 13px;
+      font-weight: bold;
+    }
+    .stats {
+      background: #153f36;
+      color: white;
+      padding: 19px 24px;
+      border-radius: 17px;
+      margin-bottom: 15px;
+    }
+    .stats b {
+      color: #dcfa94;
+      font-size: 26px;
+      display: block;
+    }
+    article {
+      border-top: 1px solid #e2e6df;
+      padding: 16px 0;
+      overflow-wrap: anywhere;
+    }
+    article button,
+    nav button {
+      font-size: 13px;
+      padding: 6px 10px;
+    }
+    input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: #155341;
+      vertical-align: middle;
+    }
+    article label {
+      font-size: 16px;
+      color: #153731;
+      font-weight: 600;
+    }
+    article small {
+      display: block;
+      margin: 6px 0;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font: inherit;
+    }
+    summary {
+      font-weight: 600;
+    }
+    details p {
+      overflow-wrap: anywhere;
+    }
+    .hot {
+      color: #ac401b;
+    }
+    dialog {
+      width: min(400px, 94vw);
+      border: 0;
+      border-radius: 16px;
+      padding: 24px;
+    }
+    dialog input,
+    dialog select {
+      width: 100%;
+      margin-bottom: 12px;
+    }
+    dialog::backdrop {
+      background: #143d3577;
+    }
+    nav {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    #notice {
+      color: #993317;
+    }
+    @media (max-width: 760px) {
+      .grid {
+        display: block;
+      }
+      main,
+      header {
+        padding: 14px;
+      }
+      section {
+        padding: 16px;
+      }
+      .stats {
+        font-size: 13px;
+      }
+      textarea {
+        min-height: 130px;
+      }
+    }
+  </style>
+  <header>
+    <strong><i>N</i>Ndzawulo AI</strong
+    ><small>Local workspace • Python + SQLite</small>
+  </header>
+  <main>
+    <h1>Notes into action.</h1>
+    <p>Paste a conversation, review the summary and track each commitment.</p>
+    <div class="grid">
+      <div>
+        <section>
+          <div class="line">
+            <h2>Capture a note</h2>
+            <select id="sample" aria-label="Example notes">
+              <option value="">Try an example</option>
+            </select>
+          </div>
+          <textarea
+            id="raw"
+            aria-label="Notes"
+            maxlength="12000"
+            placeholder="Paste meeting notes or a voice transcript…"
+          ></textarea>
+          <div class="line">
+            <label for="base">Note date</label
+            ><input type="date" id="base" required />
+          </div>
+          <button class="go" id="run">Extract & save →</button>
+          <div id="notice" role="status"></div>
+        </section>
+        <h2>Note history</h2>
+        <div id="historyBox"></div>
+      </div>
+      <div>
+        <div class="line stats" id="stats"></div>
+        <section>
+          <div class="line">
+            <h2>Action list</h2>
+            <a href="/notebook" download="notes.json">Export JSON</a>
+            <button id="add">+ Add task</button>
+          </div>
+          <nav id="filters"></nav>
+          <p></p>
+          <input
+            type="search"
+            id="search"
+            style="width: 100%"
+            placeholder="Search tasks or owners"
+            aria-label="Search tasks or owners"
+          />
+          <div id="list"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <dialog id="edit">
+    <form id="editor">
+      <h2>Task details</h2>
+      <label>Action<input required id="title" /></label
+      ><label>Owner<input id="owner" placeholder="Unassigned" /></label
+      ><label>Due date<input id="due" type="date" /></label
+      ><label
+        >Priority<select id="priority">
+          <option>Normal</option>
+          <option>High</option>
+        </select></label
+      >
+      <div class="line">
+        <button type="button" id="cancel">Cancel</button
+        ><button>Save task</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="/app.js"></script>
+</html>
