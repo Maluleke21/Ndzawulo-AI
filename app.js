@@ -12,6 +12,10 @@ const samples = [
     "The launch is on hold. Urgent: Naledi must fix the checkout by 8 January 2027. Sipho to review the logs by 2027-01-06.",
   ],
 ];
+const cloud = location.pathname === "/classic-cloud";
+const hosted = cloud || location.pathname === "/classic";
+const guest = !cloud && (hosted || new URLSearchParams(location.search).has("guest"));
+let client, subject;
 const iso = (d) =>
   [
     d.getFullYear(),
@@ -32,9 +36,15 @@ let notes = [],
 let revision, committed;
 const main = document.querySelector("main");
 async function api(path, method = "GET", body) {
+  if (guest) return GuestBook.request(path,method,body);
+  const headers = {"Content-Type":"application/json"};
+  if (cloud) {
+    headers.Authorization = "Bearer " + (await client.getJWTToken());
+    headers["X-Notebook-Subject"] = subject || "";
+  }
   const response = await fetch(path, {
     method,
-    headers: { "Content-Type": "application/json" },
+    headers,
     body: JSON.stringify(body),
   });
   if (!response.ok)
@@ -51,6 +61,7 @@ async function load() {
   main.inert = true;
   try {
     const book = await api("/notebook");
+    subject=book.subject;
     revision = book.revision;
     notes = book.notes;
     committed = JSON.stringify(notes);
@@ -58,7 +69,9 @@ async function load() {
     main.inert = false;
   } catch (e) {
     $("notice").textContent =
-      "Notebook unavailable. Restart Python and reload.";
+      "Notebook unavailable. Check storage or sign-in, then reload.";
+    main.inert=false;
+    document.querySelector(".grid").inert=true;
   }
 }
 $("base").value = iso(new Date());
@@ -74,7 +87,7 @@ async function save() {
     const result = await api("/notebook", "PUT", { revision, notes });
     revision = result.revision;
     committed = JSON.stringify(notes);
-    $("notice").textContent = "Saved to SQLite.";
+    $("notice").textContent = guest ? "Saved in this browser." : cloud ? "Synced to cloud." : "Saved to SQLite.";
     render();
     return true;
   } catch (e) {
@@ -219,7 +232,7 @@ function render() {
           " · " +
           esc(t.due || "No deadline") +
           " · " +
-          t.priority +
+          esc(t.priority) +
           "</small><small>Source — " +
           esc(t.source) +
           "</small><button>Edit</button> <button>Remove</button></article>",
@@ -259,4 +272,41 @@ $("historyBox").onclick = (e) => {
     save();
   }
 };
-load();
+
+$("export").onclick=()=>{
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({revision,notes})],{type:"application/json"}));
+  a.download="notes.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+async function start(){
+  const link=$("switch"),info=$("storageInfo");
+  if(guest){
+    $("mode").textContent="Guest • This browser";
+    info.textContent="Notes stay in this browser until site data is cleared. Task extraction sends text to the server for processing.";
+    link.href=hosted?"/classic-cloud":"/";
+    link.textContent=hosted?"Optional Google sign-in for cloud sync":"Open local SQLite notebook";
+  } else if(cloud) {
+    $("mode").textContent="Cloud notebook";
+    link.href="/classic";link.textContent="Continue without an account";
+    document.querySelector(".grid").hidden=true;
+    info.textContent="Sign in to sync across devices. Guest entries are copied only when you choose.";
+    const config=await (await fetch("/config")).json();
+    client=window.neonClient(config.auth);
+    if(!await client.getJWTToken()){
+      $("sign").hidden=false;
+      $("sign").onclick=()=>client.adapter.signIn.social({provider:"google",callbackURL:location.origin+"/classic-cloud"});
+      return;
+    }
+    $("copy").hidden=$("out").hidden=false;
+    $("copy").onclick=()=>GuestBook.copy(notes,save);
+    $("out").onclick=async()=>{await client.adapter.signOut();location.replace("/classic")};
+    document.querySelector(".grid").hidden=false;
+  } else {
+    info.textContent="Local SQLite notebook. Google sync is available in the hosted version.";
+    const a=document.createElement("a");a.href="https://ndzawulo-personal.onrender.com/classic";
+    a.textContent="Open hosted Classic";$("storageBar").append(" · ",a);
+  }
+  await load();
+}
+window.addEventListener("pageshow",e=>{if(e.persisted)location.reload()});
+start().catch(()=>{$("storageInfo").textContent="Cloud unavailable. Continue as a guest."});

@@ -74,11 +74,17 @@ def home():
     return FileResponse("index.html")
 
 
+@app.get("/guest.js")
+def guest_script():
+    return FileResponse("guest.js", media_type="text/javascript")
+
+
 @app.get("/app.js")
 def script():
     return FileResponse("app.js", media_type="text/javascript")
 
 
+@app.post("/guest/analyse")
 @app.post("/analyse")
 def extract(item: Input):
     if not any(c.isalnum() for c in item.raw):

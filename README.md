@@ -1,6 +1,14 @@
 # Ndzawulo AI
 
-[**Try the interactive demo**](https://ndzawulo-personal.onrender.com/demo) · [Watch the 50-second walkthrough](https://ndzawulo-personal.onrender.com/walkthrough.mp4) · [Live app (owner sign-in)](https://ndzawulo-personal.onrender.com/)
+[**Try the interactive demo**](https://ndzawulo-personal.onrender.com/demo) · [Watch the 50-second walkthrough](https://ndzawulo-personal.onrender.com/walkthrough.mp4) · [Classic V1](https://ndzawulo-personal.onrender.com/classic) · [Guest V2](https://ndzawulo-personal.onrender.com/guest) · [Optional Google sync](https://ndzawulo-personal.onrender.com/cloud)
+
+## Guest and cloud storage
+
+The two hosted versions share one guest notebook in the same browser profile. No account is required. Guest entries survive refreshes, but clearing site data, ending a private browsing session or changing devices can make them unavailable. Anyone using the same browser profile can see them. Export JSON for a local copy. Task extraction sends text to the server for processing.
+
+Google sign-in opens a separate cloud notebook. Use **Copy guest notes to cloud** in Settings or Classic to copy entries after confirmation. Matching dates and original text (or manual task titles) are skipped. Local copies remain separate. Reload to see cloud changes made on a different device.
+
+## Recruiter demo
 
 The demo opens without an account. Select **Extract tasks & save** on the sample note, check the owners and deadlines in **Tasks**, then open **Notes** to compare with the original. Try your own fictional text too. The server processes text for extraction. Demo notes stay in the current page and disappear on reload. Please use sample data only.
 
@@ -49,7 +57,7 @@ Open http://127.0.0.1:8000. No API key is required. The server must stay running
 - engine.py trains scikit-learn logistic regression on 22 short examples with five binary language features. Rules handle negation, names, urgency and dates. A TF-IDF centroid ranks sentences with a small lead bias. The summary quotes salient sentences. No generative model or remote inference is involved.
 - The note date anchors relative deadlines. An unqualified weekday means its next occurrence including that date. Missing details stay blank. Check ambiguous dates and implied owners.
 - SQLite stores one versioned notebook. A conditional update rejects stale writes with HTTP 409. This makes conflicts visible without a sync service. The tradeoff is rewriting the notebook on every edit.
-- This is a single-user local app. Keep the default loopback binding. Anyone with access to this server or database can read the notes. SQLite and exports are unencrypted. Export is one-way. Do not commit real notes or exports.
+- The local Python installation uses a single-user SQLite notebook by default. Choose Use browser storage for local guest mode. The hosted versions above provide optional Google sync. Keep the default loopback binding. Anyone with access to this server or database can read the notes. SQLite and exports are unencrypted. Export is one-way. Do not commit real notes or exports.
 
 ## Verification
 

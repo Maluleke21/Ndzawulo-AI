@@ -6,6 +6,12 @@
   />
   <title>Ndzawulo AI • Personal organiser</title>
   <style>
+    [hidden] {display:none!important}
+    #storageBar {padding:16px;border:1px solid #dce2db;background:white;border-radius:14px;margin-bottom:20px}
+    #storageBar p {margin:0 0 8px}
+    #storageBar a {color:#16483d;font-weight:600}
+    #storageBar button {margin:4px}
+    
     * {
       box-sizing: border-box;
     }
@@ -205,9 +211,16 @@
   </style>
   <header>
     <strong><i>N</i>Ndzawulo AI</strong
-    ><small>Local workspace • Python + SQLite</small>
+    ><small id="mode">Local workspace • Python + SQLite</small>
   </header>
   <main>
+    <div id="storageBar">
+      <p id="storageInfo"></p>
+      <a id="switch" href="?guest">Use browser storage</a>
+      <button id="sign" hidden>Sign in with Google</button>
+      <button id="copy" hidden>Copy guest notes to cloud</button>
+      <button id="out" hidden>Sign out</button>
+    </div>
     <h1>Notes into action.</h1>
     <p>Paste a conversation, review the summary and track each commitment.</p>
     <div class="grid">
@@ -240,7 +253,7 @@
         <section>
           <div class="line">
             <h2>Action list</h2>
-            <a href="/notebook" download="notes.json">Export JSON</a>
+            <button id="export">Export JSON</button>
             <button id="add">+ Add task</button>
           </div>
           <nav id="filters"></nav>
@@ -275,5 +288,6 @@
       </div>
     </form>
   </dialog>
+  <script src="/guest.js"></script>
   <script src="/app.js"></script>
 </html>
