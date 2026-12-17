@@ -1,5 +1,11 @@
 # Ndzawulo AI
 
+[**Try the interactive demo**](https://ndzawulo-personal.onrender.com/demo) · [Watch the 50-second walkthrough](https://ndzawulo-personal.onrender.com/walkthrough.mp4) · [Live app (owner sign-in)](https://ndzawulo-personal.onrender.com/)
+
+The demo opens without an account. Select **Extract tasks & save** on the sample note, check the owners and deadlines in **Tasks**, then open **Notes** to compare with the original. Try your own fictional text too. The server processes text for extraction. Demo notes stay in the current page and disappear on reload. Please use sample data only.
+
+The hosted demo uses the V2 interface. This repository contains the original V1 assessment, with local persistence and setup instructions below.
+
 ## Video guides
 
 - [V1 desktop demo · 20 seconds](docs/desktop.mp4) — the local assessment project in this repository.
