@@ -1,6 +1,8 @@
 # Ndzawulo AI
 
-[**Try the interactive demo**](https://ndzawulo-personal.onrender.com/demo) · [Watch the 50-second walkthrough](https://ndzawulo-personal.onrender.com/walkthrough.mp4) · [Classic V1](https://ndzawulo-personal.onrender.com/classic) · [Guest V2](https://ndzawulo-personal.onrender.com/guest) · [Optional Google sync](https://ndzawulo-personal.onrender.com/cloud)
+**Live app on Render** · <https://ndzawulo-personal.onrender.com/> · [Open as a guest without signing in](https://ndzawulo-personal.onrender.com/guest)
+
+[**Try the interactive demo**](https://ndzawulo-personal.onrender.com/demo) · [Watch the 50-second walkthrough](https://ndzawulo-personal.onrender.com/walkthrough.mp4) · [Classic V1](https://ndzawulo-personal.onrender.com/classic) · [Optional Google sync](https://ndzawulo-personal.onrender.com/cloud)
 
 ## Guest and cloud storage
 
