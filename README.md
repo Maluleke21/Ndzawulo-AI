@@ -1,5 +1,12 @@
 # Ndzawulo AI
 
+## Video guides
+
+- [V1 desktop demo · 20 seconds](docs/desktop.mp4) — the local assessment project in this repository.
+- [V2 personal walkthrough · 50 seconds](docs/walkthrough.mp4) — a separate mobile edition showing onboarding, task review, calendar reminders and navigation with simulated sign-in and sample data. V1 runs locally without an account.
+
+Use Download raw file if GitHub does not show a player.
+
 Turn a meeting, voice transcript or email into an extractive summary and a single list of commitments. Review every proposed task beside its source sentence, correct the owner or date, and track overdue, high-priority and completed work across notes.
 
 ## Run in a local terminal
