@@ -12,7 +12,7 @@ Google sign-in opens a separate cloud notebook. Use **Copy guest notes to cloud*
 
 ## Recruiter demo
 
-The demo opens without an account. Select **Extract tasks & save** on the sample note, check the owners and deadlines in **Tasks**, then open **Notes** to compare with the original. Try your own fictional text too. The server processes text for extraction. Demo notes stay in the current page and disappear on reload. Please use sample data only.
+The demo opens without an account. Select **Extract tasks & save** on the sample note, check the owners and deadlines in **Tasks**, then open **Notes** to compare with the original. Try your own fictional text too. The server processes text for extraction. Demo notes stay in a separate notebook in this browser across reloads. Use **Settings → Reset demo** to clear them. Please use sample data only.
 
 The hosted demo uses the V2 interface. This repository contains the original V1 assessment, with local persistence and setup instructions below.
 
